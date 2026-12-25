@@ -1,6 +1,10 @@
-# My env vars and secrets
+# Sourced by every zsh, including non-interactive SSH sessions (e.g. mosh
+# bootstrapping mosh-server). Interactive config lives in zshrc.
+[[ -d /opt/homebrew/bin ]] && export PATH="/opt/homebrew/bin:$PATH"
+export LANG="${LANG:-en_US.UTF-8}"
+
+# Shared env vars. Secrets are loaded by zshrc, for interactive shells only.
 [[ -f ~/dotfiles/zsh/env ]] && . ~/dotfiles/zsh/env
-[[ -f ~/dotfiles/zsh/private_keys ]] && . ~/dotfiles/zsh/private_keys
 
 export UV_PYTHON_PREFERENCE=only-managed
 
@@ -9,4 +13,7 @@ export UV_PYTHON_PREFERENCE=only-managed
 if [[ -o interactive && -n $VIRTUAL_ENV && -e "${VIRTUAL_ENV}/bin/activate" && ":$PATH:" != *":${VIRTUAL_ENV}/bin:"* ]]; then
   source "${VIRTUAL_ENV}/bin/activate"
 fi
-. "$HOME/.cargo/env"
+[[ -f "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
+
+# Do not leak a failed optional check as the startup status
+true
