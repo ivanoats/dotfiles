@@ -40,6 +40,8 @@ declare -A dotfiles=(
     ["gitconfig"]=".gitconfig"
     ["gitignore_global"]=".gitignore_global"
     ["tmux.conf"]=".tmux.conf"
+    [".tmux.macosx"]=".tmux.macosx"
+    [".tmux.ubuntu"]=".tmux.ubuntu"
     ["zsh/zsh_plugins.txt"]=".zsh_plugins.txt"
     ["zsh/zshenv"]=".zshenv"
 )
